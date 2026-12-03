@@ -7,6 +7,8 @@ from sqlalchemy import (
     String,
     Text,
     func,
+    Float,
+    Integer
 )
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import relationship
@@ -21,7 +23,7 @@ class FieldMapping(Base):
 
     uuid_local = Column(UUID(as_uuid=True), nullable=False, unique=True)
 
-    field_mapping_id = Column(String(100), nullable=False, unique=True)
+    storage_id = Column(String(100), nullable=False, unique=True)
     field_mapping_name = Column(String(100), nullable=False)
 
     flight_date = Column(Date, nullable=False)
@@ -38,6 +40,38 @@ class FieldMapping(Base):
         server_default="REGISTERED",
     )
 
+     # Información del procesamiento
+    estimated_area = Column(
+        Float,
+        nullable=True,
+    )
+
+    num_images = Column(
+        Integer,
+        nullable=False,
+        default=0,
+        server_default="0",
+    )
+
+    num_detected_trees = Column(
+        Integer,
+        nullable=False,
+        default=0,
+        server_default="0",
+    )
+
+    # Información del vuelo
+    flight_altitude = Column(
+        Float,
+        nullable=True,
+    )
+
+    average_gsd = Column(
+        Float,
+        nullable=True,
+    )
+
+
     created_at = Column(
         DateTime(timezone=True),
         nullable=False,
@@ -50,7 +84,4 @@ class FieldMapping(Base):
         onupdate=func.now(),
     )
 
-    crop_field = relationship(
-        "CropField",
-        back_populates="field_mappings",
-    )
+    

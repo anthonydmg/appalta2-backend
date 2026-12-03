@@ -80,13 +80,23 @@ def decode_subject(token: str, expected_type: str = ACCESS) -> str | None:
     return payload["sub"] if payload else None
 
 def verify_token(token: str = Depends(oauth2_scheme)):
-    email = decode_token(token)
-    if email is None:
+    payload = decode_token(token, expected_type="access")
+
+    if payload is None:
         raise HTTPException(
-        status_code=status.HTTP_401_UNAUTHORIZED,
-        detail="No se pudo validar token",
-        headers={"WWW-Authenticate": "Bearer"}
-    )
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="No se pudo validar token",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+    email = payload.get("sub")
+
+    if not email:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Token inválido: falta el subject",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
     return email
         
 _bearer = HTTPBearer(auto_error=False)

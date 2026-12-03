@@ -1,7 +1,7 @@
 
 CREATE TABLE field_mappings(
     id BIGSERIAL PRIMARY KEY,
-    field_mapping_id VARCHAR(100) NOT NULL UNIQUE,
+    storage_id VARCHAR(100) NOT NULL UNIQUE,
     field_mapping_name VARCHAR(100) NOT NULL,
     flight_date DATE NOT NULL,
     field_id BIGINT NOT NULL, 

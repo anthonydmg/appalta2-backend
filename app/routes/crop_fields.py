@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
-
+from app.services import auth
 from app.database.connection import get_db
 from app.models.crop_field import CropField
 from app.models.field_mapping import FieldMapping
@@ -21,6 +21,7 @@ router = APIRouter(
 )
 def create_crop_field(
     payload: CropFieldCreate,
+    email: str = Depends(auth.verify_token),
     db: Session = Depends(get_db),
 ):
     existing = db.scalar(
@@ -50,6 +51,7 @@ def create_crop_field(
 )
 def delete_crop_field(
     crop_field_id: int,
+    email: str = Depends(auth.verify_token),
     db: Session = Depends(get_db),
 ):
     crop_field = db.get(CropField, crop_field_id)
@@ -93,10 +95,12 @@ def get_crop_fields_overview(
         select(
             FieldMapping.id.label("id"),
             FieldMapping.field_id.label("field_id"),
-            FieldMapping.field_mapping_id.label("field_mapping_id"),
+            FieldMapping.storage_id.label("storage_id"),
             FieldMapping.field_mapping_name.label("field_mapping_name"),
             FieldMapping.flight_date.label("flight_date"),
             FieldMapping.status.label("status"),
+            FieldMapping.estimated_area.label("estimated_area"),
+            FieldMapping.num_detected_trees.label("num_detected_trees"),
             func.row_number()
             .over(
                 partition_by=FieldMapping.field_id,
@@ -114,10 +118,12 @@ def get_crop_fields_overview(
         select(
             CropField,
             latest_mapping.c.id,
-            latest_mapping.c.field_mapping_id,
+            latest_mapping.c.storage_id,
             latest_mapping.c.field_mapping_name,
             latest_mapping.c.flight_date,
             latest_mapping.c.status,
+            latest_mapping.c.estimated_area,
+            latest_mapping.c.num_detected_trees
         )
         .outerjoin(
             latest_mapping,
@@ -136,10 +142,12 @@ def get_crop_fields_overview(
         if row.id is not None:
             mapping = LatestFieldMappingResponse(
                 id=row.id,
-                field_mapping_id=row.field_mapping_id,
+                storage_id=row.storage_id,
                 field_mapping_name=row.field_mapping_name,
                 flight_date=row.flight_date,
                 status=row.status,
+                estimated_area = row.estimated_area,
+                num_detected_trees= row.num_detected_trees
             )
 
         result.append(

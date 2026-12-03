@@ -34,12 +34,13 @@ class CropFieldResponse(CropFieldCreate):
 
 class LatestFieldMappingResponse(BaseModel):
     id: int
-    field_mapping_id: str
+    storage_id: str
     field_mapping_name: str
     flight_date: date
     status: str
-
-
+    estimated_area: float | None = None
+    num_detected_trees: int | None = None
+    
 class CropFieldOverviewResponse(BaseModel):
     id: int
     field_code: str

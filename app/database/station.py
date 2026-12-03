@@ -127,19 +127,11 @@ def get_sensor_measurements(
 
     return sensor_map
 
-def build_station_response(
-
-    results,
-
-    sensor_map
-
-):
+def build_station_response(results, sensor_map):
 
     stations = []
 
-    current_timestamp = int(
-        time.time()
-    )
+    current_timestamp = int(time.time())
 
     for station, measurement in results:
 
@@ -147,44 +139,46 @@ def build_station_response(
 
         if measurement is not None:
             online = (
-
                 current_timestamp -
-
                 measurement.measurement_timestamp
-
             ) <= ONLINE_TIMEOUT
 
         stations.append(
-
             StationResponse(
                 station_code=station.station_code,
-                name = station.name,
+                name=station.name,
                 online=online,
 
                 measurement_timestamp=(
-
                     measurement.measurement_timestamp
-
-                    if measurement
-
+                    if measurement is not None
                     else None
-
                 ),
-                latitude = measurement.latitude,
-                longitude=measurement.longitude,
-                battery_level=measurement.battery_level,
+
+                latitude=(
+                    measurement.latitude
+                    if measurement is not None
+                    else None
+                ),
+
+                longitude=(
+                    measurement.longitude
+                    if measurement is not None
+                    else None
+                ),
+
+                battery_level=(
+                    measurement.battery_level
+                    if measurement is not None
+                    else None
+                ),
+
                 measurements=(
-                    sensor_map.get(
-                        measurement.id,
-                        []
-                    )
-                    if measurement
+                    sensor_map.get(measurement.id, [])
+                    if measurement is not None
                     else []
-
                 )
-
             )
-
         )
 
     return stations

@@ -269,7 +269,7 @@ def upload_optimized_images_batch(
             })
             continue
 
-        if image.optimized_status == "UPLOADED":
+        if image.optimized_status == "":
             if image.optimized_storage_path and storage.exists(image.optimized_storage_path):
                 results.append({
                     "image_client_uuid": image_uuid,

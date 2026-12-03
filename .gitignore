@@ -225,3 +225,4 @@ __marimo__/
 
 # IDE (PyCharm)
 .idea/
+docker-compose-local.yml

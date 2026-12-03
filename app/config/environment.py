@@ -39,7 +39,6 @@ STORAGE_BASE_PATH = Path(
     )
 ).resolve()
 
-print("STORAGE_BASE_PATH:", STORAGE_BASE_PATH)
 OPTIMIZED_PATH = STORAGE_BASE_PATH / "optimized"
 ORIGINAL_PATH = STORAGE_BASE_PATH / "original"
 
@@ -88,6 +87,15 @@ class Settings(BaseSettings):
     mail_starttls: bool = Field(True, validation_alias=_env("MAIL_STARTTLS"))
     mail_ssl_tls: bool = Field(False, validation_alias=_env("MAIL_SSL_TLS"))
     mail_use_credentials: bool = Field(True, validation_alias=_env("MAIL_USE_CREDENTIALS"))
+
+    # --- RUSTFS
+    rustfs_endpoint: str  = Field("http://localhost:9000", validation_alias=_env("RUSTFS_ENDPOINT"))
+    rustfs_access_key: str  = Field("appalta_admin", validation_alias=_env("RUSTFS_ACCESS_KEY"))
+    rustfs_secret_key: str  = Field("", validation_alias=_env("RUSTFS_SECRET_KEY"))
+    rustfs_bucket:str = Field("appalta-raster", validation_alias=_env("RUSTFS_BUCKET"))
+    rustfs_region:str = Field("us-east-1", validation_alias=_env("RUSTFS_REGION"))
+    # --- TITILER
+    titiler_url:str = Field("http://localhost:8001", validation_alias=_env("TITILER_URL"))
 
     @field_validator("public_api_url")
     @classmethod

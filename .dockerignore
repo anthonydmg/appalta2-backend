@@ -34,3 +34,4 @@ LICENSE
 .vscode/
 .idea/
 .DS_Store
+docker-compose-local.yml

@@ -57,23 +57,28 @@ def create_field_mapping(
     # Evita reutilizar el identificador de almacenamiento.
     existing_mapping_id = db.scalar(
         select(FieldMapping.id).where(
-            FieldMapping.field_mapping_id == payload.field_mapping_id
+            FieldMapping.storage_id == payload.storage_id
         )
     )
 
     if existing_mapping_id is not None:
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
-            detail="Ya existe un mapeo con ese field_mapping_id.",
+            detail="Ya existe un mapeo con ese storage_id.",
         )
 
     field_mapping = FieldMapping(
         uuid_local=payload.uuid_local,
-        field_mapping_id=payload.field_mapping_id,
+        storage_id=payload.storage_id,
         field_mapping_name=payload.field_mapping_name,
         flight_date=payload.flight_date,
         field_id=payload.field_id,
         status="REGISTERED",
+        estimated_area =  payload.estimated_area,
+        num_images = payload.num_images,
+        num_detected_trees = payload.num_detected_trees,
+        flight_altitude = payload.flight_altitude,
+        average_gsd = payload.average_gsd
     )
 
     db.add(field_mapping)
@@ -81,3 +86,34 @@ def create_field_mapping(
     db.refresh(field_mapping)
 
     return field_mapping
+
+
+@router.get(
+    "/crop-field/{field_id}",
+    response_model=list[FieldMappingResponse],
+)
+def get_field_mappings_by_crop_field(
+    field_id: int,
+    db: Session = Depends(get_db),
+):
+    crop_field = db.query(CropField).filter(
+        CropField.id == field_id
+    ).first()
+
+    if not crop_field:
+        raise HTTPException(
+            status_code=404,
+            detail="Crop field not found",
+        )
+
+    mappings = (
+        db.query(FieldMapping)
+        .filter(FieldMapping.field_id == field_id)
+        .order_by(
+            FieldMapping.flight_date.desc(),
+            FieldMapping.id.desc(),
+        )
+        .all()
+    )
+
+    return mappings

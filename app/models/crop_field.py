@@ -43,11 +43,6 @@ class CropField(Base):
         onupdate=func.now(),
     )
 
-    field_mappings = relationship(
-        "FieldMapping",
-        back_populates="crop_field",
-    )
-
     department = Column(String(100), nullable=False)
     province = Column(String(100), nullable=False)
     district = Column(String(100), nullable=False)

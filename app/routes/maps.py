@@ -19,7 +19,7 @@ router = APIRouter(
 
 
 
-def calculate_ndvi_summary(flight_id: str, geojson: dict) -> dict:
+def calculate_ndvi_summary(storage_id: str, geojson: dict) -> dict:
     features = geojson.get("features", [])
 
     if not isinstance(features, list):
@@ -69,7 +69,7 @@ def calculate_ndvi_summary(flight_id: str, geojson: dict) -> dict:
         }
 
     return {
-        "flight_id": flight_id,
+        "storage_id": storage_id,
 
         "total_trees": total_trees,
         "valid_ndvi_count": valid_ndvi_count,
@@ -93,11 +93,11 @@ def calculate_ndvi_summary(flight_id: str, geojson: dict) -> dict:
         }
     }
 
-@router.get("/flights/{flight_id}/trees/ndvi/summary")
-def get_trees_ndvi_summary(flight_id: str):
+@router.get("/{storage_id}/trees/ndvi/summary")
+def get_trees_ndvi_summary(storage_id: str):
 
     object_key = (
-        f"flights/{flight_id}/vectors/trees_ndvi.geojson"
+        f"mosaics/{storage_id}/vectors/trees_ndvi.geojson"
     )
 
     if not object_exists(object_key):
@@ -122,7 +122,7 @@ def get_trees_ndvi_summary(flight_id: str):
             raise ValueError("El archivo no es un FeatureCollection")
 
         return calculate_ndvi_summary(
-            flight_id=flight_id,
+            storage_id=storage_id,
             geojson=geojson
         )
 
@@ -138,11 +138,11 @@ def get_trees_ndvi_summary(flight_id: str):
             detail=f"Error calculando resumen NDVI: {str(e)}"
         )
     
-@router.get("/flights/{flight_id}/trees/ndvi")
-def get_trees_ndvi(flight_id: str):
+@router.get("/{storage_id}/trees/ndvi")
+def get_trees_ndvi(storage_id: str):
 
     object_key = (
-        f"flights/{flight_id}/vectors/trees_ndvi.geojson"
+        f"mosaics/{storage_id}/vectors/trees_ndvi.geojson"
     )
 
     if not object_exists(object_key):
@@ -165,11 +165,11 @@ def get_trees_ndvi(flight_id: str):
             detail=f"Error al obtener GeoJSON: {str(e)}"
         )
 
-@router.get("/flights/{flight_id}/rgb/info")
-async def get_rgb_info(flight_id: str):
+@router.get("/{storage_id}/rgb/info")
+async def get_rgb_info(storage_id: str):
 
     object_key = (
-        f"flights/{flight_id}/raster/rgb_cog.tif"
+        f"mosaics/{storage_id}/raster/mosaic_rgb_cog.tif"
     )
 
     try:
@@ -191,11 +191,11 @@ async def get_rgb_info(flight_id: str):
         )
 
 
-@router.get("/flights/{flight_id}/rgb/tilejson")
+@router.get("/{flight_id}/rgb/tilejson")
 async def get_rgb_tilejson(flight_id: str):
 
     object_key = (
-        f"flights/{flight_id}/raster/rgb_cog.tif"
+        f"mosaics/{flight_id}/raster/mosaic_rgb_cog.tif"
     )
 
     try:

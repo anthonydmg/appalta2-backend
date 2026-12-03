@@ -12,6 +12,7 @@ CREATE TABLE crop_fields (
     crop_scientific_name VARCHAR(100) NOT NULL DEFAULT 'Persea americana',
     crop_variety VARCHAR(50) NOT NULL DEFAULT 'Hass',
 
+    
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
@@ -22,11 +23,17 @@ CREATE TABLE field_mappings (
 
     uuid_local UUID NOT NULL UNIQUE,
 
-    field_mapping_id VARCHAR(100) NOT NULL UNIQUE,
+    storage_id VARCHAR(100) NOT NULL UNIQUE,
     field_mapping_name VARCHAR(100) NOT NULL,
 
     flight_date DATE NOT NULL,
     field_id BIGINT NOT NULL,
+
+    estimated_area DOUBLE PRECISION,
+    num_images INTEGER NOT NULL DEFAULT 0,
+    num_detected_trees INTEGER NOT NULL DEFAULT 0,
+    flight_altitude DOUBLE PRECISION,
+    average_gsd DOUBLE PRECISION,
 
     status VARCHAR(20) NOT NULL DEFAULT 'REGISTERED'
         CHECK (

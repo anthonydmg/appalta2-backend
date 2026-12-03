@@ -131,12 +131,12 @@ async def recive_data(
 
 
      # 3. Actualizar ubicación geográfica mediante PostGIS
-    location_updated = update_station_location(
-        db=db,
-        station_id=station.id,
-        latitude=data.latitude,
-        longitude=data.longitude
-    )
+    # location_updated = update_station_location(
+    #     db=db,
+    #     station_id=station.id,
+    #     latitude=data.latitude,
+    #     longitude=data.longitude
+    # )
 
 
     event = StationMeasurementEvent(
