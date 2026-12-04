@@ -92,8 +92,9 @@ class Settings(BaseSettings):
     rustfs_endpoint: str  = Field("http://localhost:9000", validation_alias=_env("RUSTFS_ENDPOINT"))
     rustfs_access_key: str  = Field("appalta_admin", validation_alias=_env("RUSTFS_ACCESS_KEY"))
     rustfs_secret_key: str  = Field("", validation_alias=_env("RUSTFS_SECRET_KEY"))
-    rustfs_bucket:str = Field("appalta-raster", validation_alias=_env("RUSTFS_BUCKET"))
+    rustfs_bucket:str = Field("app-storage", validation_alias=_env("RUSTFS_BUCKET"))
     rustfs_region:str = Field("us-east-1", validation_alias=_env("RUSTFS_REGION"))
+    rustfs_public_endpoint:str= Field("http://localhost:9000", validation_alias=_env("RUSTFS_PUBLIC_ENDPOINT"))
     # --- TITILER
     titiler_url:str = Field("http://localhost:8001", validation_alias=_env("TITILER_URL"))
 

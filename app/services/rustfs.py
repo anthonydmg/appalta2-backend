@@ -14,10 +14,10 @@ from app.config import settings
 # RUSTFS_BUCKET = os.getenv("RUSTFS_BUCKET")
 # RUSTFS_REGION = os.getenv("RUSTFS_REGION", "us-east-1")
 
-def get_rustfs_client():
+def get_rustfs_client(endpoint_url = None):
     return boto3.client(
         "s3",
-        endpoint_url=settings.rustfs_endpoint,
+        endpoint_url=endpoint_url or settings.rustfs_endpoint,
         aws_access_key_id=settings.rustfs_access_key,
         aws_secret_access_key=settings.rustfs_secret_key,
         region_name=settings.rustfs_region,
@@ -33,7 +33,9 @@ def generate_upload_url(
     content_type: str,
     expiration: int = 600,
 ):
-    client = get_rustfs_client()
+    client = get_rustfs_client(
+        settings.rustfs_public_endpoint
+    )
 
     return client.generate_presigned_url(
         ClientMethod="put_object",

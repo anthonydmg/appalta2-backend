@@ -16,7 +16,7 @@ logger = logging.getLogger(__name__)
 # CONFIGURACIÓN
 # --------------------------------------------------
 
-BASE_DIR = Path(__file__).resolve().parents[2]
+BASE_DIR = Path(__file__).resolve().parents[1]
 
 GPKG_PATH = BASE_DIR / "locations" / "DISTRITO.gpkg"
 

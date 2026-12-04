@@ -55,6 +55,7 @@ WORKDIR /app
 # Copiar código, scripts y migraciones
 COPY app/ ./app/
 COPY scripts/ ./scripts/
+COPY locations/ ./locations/
 
 # Ejecutar la API con un usuario sin privilegios
 USER appuser
